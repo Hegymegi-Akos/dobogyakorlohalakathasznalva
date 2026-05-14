@@ -1,0 +1,109 @@
+KEP BERAKASA REACTBEN - PAR PELDA
+
+1. Kep a public mappabol
+
+Mappa:
+public/drum.jpg
+
+JSX:
+<img src="/drum.jpg" alt="Dob" className="card-img-top" />
+
+Ez akkor jo, ha a kepet a public mappaba rakod.
+A hivatkozas elejen kell a / jel.
+
+
+2. Kep src/assets mappabol importtal
+
+Mappa:
+src/assets/drum.jpg
+
+JSX pelda:
+import drumImage from "./assets/drum.jpg";
+
+export const Pelda = () => {
+  return <img src={drumImage} alt="Dob" className="card-img-top" />;
+};
+
+Ez akkor jo, ha a kep a src/assets mappaban van.
+
+
+3. Kep berakasa a Drums.jsx kartyan belul
+
+Ha minden dobhoz ugyanazt a kepet akarod:
+
+import drumImage from "./assets/drum.jpg";
+
+Majd a card elejere:
+
+<img src={drumImage} alt={drum.name} className="card-img-top" />
+
+Pelda:
+
+<div className="card col-sm-3 d-inline-block m-1 p-2" key={index}>
+  <img src={drumImage} alt={drum.name} className="card-img-top" />
+  <p className="text-dark">Dob neve: {drum.name}</p>
+  <p className="text-danger">Marka: {drum.brand}</p>
+  <p className="text-danger">Ar: {drum.price}</p>
+  <p className="text-danger">Mennyiseg: {drum.quantity}</p>
+</div>
+
+
+4. Ha az API kuld kep URL-t
+
+Ha a backend ad egy ilyet:
+
+{
+  "id": "1",
+  "name": "Mapex Saturn",
+  "image": "http://localhost:3000/images/mapex.jpg"
+}
+
+Akkor JSX-ben:
+
+<img src={drum.image} alt={drum.name} className="card-img-top" />
+
+
+5. Bootstrap ikon a gombra
+
+Ha csak ikon kell, nem kep:
+
+<NavLink to={"/drum/" + drum.id} className="btn btn-primary">
+  <i className="bi bi-info-circle"></i> Tovabbi adatok
+</NavLink>
+
+Ehhez nalad mar be van importalva a bootstrap-icons a main.jsx-ben.
+
+
+6. Egyszeru CSS kepmerethez
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+Az object-fit: cover miatt a kep szepen kitolti a helyet, nem nyulik el rondan.
+
+
+7. Projekt inditasa PowerShellbol
+
+Lepj be a projekt mappajaba:
+
+cd C:\Users\hegym\dpbokgyakorlas
+
+Ha a PowerShell nem latja a bun parancsot, ezt egyszer futtasd le abban a terminalban:
+
+$env:PATH="$env:USERPROFILE\.bun\bin;$env:PATH"
+
+Fejlesztoi szerver inditasa:
+
+npm run dev
+
+Ha az npm run dev azert hibazik, mert nem talalja a bunx parancsot, akkor hasznald ezt:
+
+bun run dev
+
+Utana a bongeszoben ezt nyisd meg:
+
+http://localhost:5173/
+
+Fontos: a backend API-nak is futnia kell a 3000-es porton, kulonben a dobok nem fognak betolteni.
